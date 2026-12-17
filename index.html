@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrustGate ID — Delegation governance for AI agents on Terminal 3</title>
+<style>body{font-family:system-ui;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.55}
+.card{border:1px solid #ccc;border-radius:12px;padding:1rem;margin:1rem 0}
+button{padding:.5rem 1rem;border-radius:8px;cursor:pointer}textarea,input,select{width:100%;padding:.5rem;margin:.3rem 0}
+.ok{color:#0a7a2f}.bad{color:#b00020}code{background:#f2f2f2;padding:.1rem .3rem;border-radius:4px}
+pre{background:#111;color:#eee;padding:1rem;border-radius:8px;overflow:auto;font-size:.82rem}</style></head><body>
+<h1>TrustGate ID</h1>
+<p><b>Delegation governance for AI agents that touch private data</b> — built for the
+Terminal 3 Build+Scale Agent Micro Grant. An Indonesian freelancer's invoicing agent
+must send invoices using client names, emails and phone numbers — without the agent
+(or its logs) ever seeing the raw values. TrustGate checks every agent call against a
+scoped delegation grant (function, host allowlist, expiry, credit budget) and blocks
+any payload containing raw PII: only <code>{{profile.*}}</code> placeholders may leave,
+which Terminal 3's TEE substitutes inside the enclave.</p>
+
+<div class="card"><h2>Live policy check</h2>
+<label>Agent function <select id="fn"><option>send-invoice</option><option>wire-transfer</option><option>read-contacts</option></select></label>
+<label>Outbound host <input id="host" value="api.example.id"></label>
+<label>Payload the agent wants to send <textarea id="payload" rows="3">Invoice INV-1042 for {{profile.name}} &lt;{{profile.email}}&gt;, total Rp4.500.000</textarea></label>
+<button id="check">Check call against grant</button>
+<button id="leak">Try a leaking payload</button>
+<p id="verdict"></p></div>
+
+<div class="card"><h2>Audit log (hash-chained)</h2><pre id="log">No calls checked yet.</pre></div>
+
+<div class="card"><h2>How it uses Terminal 3</h2>
+<ul><li>Agent identity: <code>did:t3n</code> via the ADK SDK (<code>@terminal3/t3n-sdk</code>), sandbox/testnet.</li>
+<li>Delegation grant mirrors T3N member-delegation: scoped functions + per-host egress.</li>
+<li>PII placeholders <code>{{profile.*}}</code> substituted inside the TEE — raw values never enter agent context.</li>
+<li>Tamper-evident audit chain for every allowed/denied call.</li></ul>
+<p>Source: <a href="https://github.com/Fmaulana9/trustgate-id">github.com/Fmaulana9/trustgate-id</a> ·
+Connect script: <code>T3N_API_KEY=… node src/connect.js</code> (free sandbox key, see README).</p>
+<p><small>Demo data only. Policy checks run locally in your browser; the T3N connection
+script runs against the real sandbox once a developer key is claimed.</small></p></div>
+
+<script type="module">
+import { makeGrant, checkCall, AuditLog } from "./src/policy.js";
+const grant = makeGrant({ agentDid:"did:t3n:agent-demo", functions:["send-invoice"],
+  hosts:["api.example.id"], expiresAt:Date.now()+3600e3, budgetCredits:100 });
+const log = new AuditLog();
+async function run(){
+  const call = { agentDid:"did:t3n:agent-demo", function:fn.value, host:host.value,
+    costCredits:5, payload:payload.value };
+  const r = checkCall(grant, call);
+  if (r.allowed) grant.spentCredits += 5;
+  await log.append({ t:new Date().toISOString(), fn:call.function, host:call.host,
+    allowed:r.allowed, reasons:r.reasons, spent:grant.spentCredits });
+  verdict.innerHTML = r.allowed
+    ? '<b class="ok">ALLOWED</b> — placeholder payload, in-scope grant. TEE substitutes profile values at call time.'
+    : '<b class="bad">DENIED</b> — ' + r.reasons.join("; ");
+  document.getElementById("log").textContent =
+    log.entries.map(e=>JSON.stringify(e)).join("\n") + "\nchain valid: " + await log.verify();
+}
+check.onclick = run;
+leak.onclick = () => { payload.value = "Invoice for Budi, budi@example.id, 081234567890"; run(); };
+</script></body></html>

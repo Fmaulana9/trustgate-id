@@ -1,0 +1,17 @@
+{
+  "name": "trustgate-id",
+  "version": "1.0.0",
+  "description": "Delegation governance for AI agents on Terminal 3 (T3N)",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "connect": "node src/connect.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@terminal3/t3n-sdk": "^5.49.0"
+  }
+}
