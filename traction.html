@@ -3,32 +3,29 @@
 <title>TrustGate ID — Jalankan Traction T3N</title>
 <style>body{font-family:system-ui;max-width:720px;margin:1.5rem auto;padding:0 1rem;line-height:1.55}
 .card{border:1px solid #ccc;border-radius:12px;padding:1rem;margin:1rem 0}
-.warn{background:#fff8e1;border-color:#e0a800}
-input{width:100%;padding:.7rem;margin:.4rem 0;box-sizing:border-box;font-size:1rem}
-button{padding:.8rem 1.2rem;border-radius:8px;cursor:pointer;font-size:1rem;width:100%}
-pre{background:#111;color:#eee;padding:1rem;border-radius:8px;overflow:auto;font-size:.78rem;white-space:pre-wrap;word-break:break-all}
+a.btn{display:block;text-align:center;padding:.9rem 1.2rem;border-radius:8px;background:#111;color:#fff;text-decoration:none;font-size:1rem;margin:.6rem 0}
 small{color:#555}</style></head><body>
 <h1>TrustGate ID — Traction T3N</h1>
-<p>Satu aksi: paste API key Terminal 3 kamu, lalu tap tombol. Halaman ini jalan
-<b>di browser HP kamu sendiri</b>: key hanya dipakai untuk tanda tangan login (SIWE)
-di perangkat ini, <b>tidak disimpan, tidak dikirim ke mana pun</b> selain node sandbox
-Terminal 3, dan langsung dihapus dari kolom setelah selesai.</p>
+<p><b>Kenapa berubah:</b> node sandbox Terminal 3 tidak mengirim header CORS,
+jadi SDK resmi tidak bisa jalan dari browser (error “Failed to fetch trust
+manifest”). Runner yang sama sekarang jalan server-side lewat GitHub Actions.
+Key hanya masuk sebagai <b>repository secret</b> GitHub — tidak pernah di chat,
+tidak di kode, tidak di proof.</p>
 <div class="card">
-<label>API key Terminal 3 (0x…)</label>
-<input id="key" type="password" autocomplete="off" placeholder="Paste key di sini">
-<button id="run">▶ Jalankan: buat org + agent, danai 5 credits, 3 policy check</button>
-<small>Sandbox/testnet saja, pakai test credits gratis. Aman diulang — org/agent
-yang sudah ada dipakai lagi, dana 5 credits hanya sekali.</small>
+<h2>Langkah 1 — simpan key sebagai secret</h2>
+<p>Buka link ini, tap <b>New repository secret</b>, Name isi
+<code>T3N_API_KEY</code>, Secret paste API key Terminal 3 kamu, tap
+<b>Add secret</b>.</p>
+<a class="btn" href="https://github.com/Fmaulana9/trustgate-id/settings/secrets/actions">Buka Settings → Secrets</a>
 </div>
-<div class="card warn" id="agentkey" hidden>
-<b>Agent key (tampil sekali)</b> — copy &amp; simpan aman, jangan screenshot kotak ini.
-<input id="agentkeyval" type="text" readonly>
-<button id="copyagent">Copy agent key</button>
+<div class="card">
+<h2>Langkah 2 — jalankan workflow</h2>
+<p>Buka link ini, tap <b>Run workflow</b> → <b>Run workflow</b> lagi.
+Tunggu ±1–2 menit sampai centang hijau. Proof (DID org/agent, saldo,
+policy check) otomatis ter-commit ke folder <code>proof/</code>.</p>
+<a class="btn" href="https://github.com/Fmaulana9/trustgate-id/actions/workflows/traction.yml">Buka Actions → T3N traction</a>
 </div>
-<div class="card"><h2>Log</h2><pre id="log">Siap.</pre></div>
-<div class="card" id="proofbox" hidden><h2>PROOF — screenshot kotak ini</h2>
-<pre id="proof"></pre></div>
 <p><small>Source: <a href="https://github.com/Fmaulana9/trustgate-id">github.com/Fmaulana9/trustgate-id</a>
-· SDK resmi @terminal3/t3n-sdk · node sandbox cn-api.sg.testnet.t3n.terminal3.io</small></p>
-<script type="module" src="./traction.bundle.js"></script>
+· SDK resmi @terminal3/t3n-sdk · sandbox/testnet saja, test credits gratis.
+Aman diulang — org/agent yang sudah ada dipakai lagi, dana 5 credits hanya sekali.</small></p>
 </body></html>
