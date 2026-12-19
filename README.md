@@ -28,6 +28,7 @@ whether an agent is acting inside its grant — and proves it afterwards.
 ```bash
 npm install
 npm test                      # policy engine tests
+npm run traction              # idempotent org+agent+fund+policy checks -> proof/traction-proof.json (needs T3N_API_KEY in env)
 # Claim a free sandbox developer key + test credits (self-serve):
 # https://docs.terminal3.io/developers/adk/get-started/prerequisites/request-test-tokens
 T3N_API_KEY=<your key> node src/connect.js
