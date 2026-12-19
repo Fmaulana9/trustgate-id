@@ -1,0 +1,119 @@
+{
+  "product": "TrustGate ID",
+  "runs": [
+    {
+      "startedAt": "2026-12-19T04:38:29.144Z",
+      "env": "sandbox",
+      "calls": [
+        {
+          "name": "handshake",
+          "at": "2026-12-19T04:38:30.476Z"
+        },
+        {
+          "name": "authenticate (SIWE)",
+          "at": "2026-12-19T04:38:30.894Z"
+        },
+        {
+          "name": "getBalance",
+          "at": "2026-12-19T04:38:31.084Z"
+        },
+        {
+          "name": "myOrgs",
+          "at": "2026-12-19T04:38:32.488Z",
+          "count": 0
+        },
+        {
+          "name": "createOrganisation",
+          "at": "2026-12-19T04:38:32.914Z"
+        },
+        {
+          "name": "listAgents",
+          "at": "2026-12-19T04:38:33.292Z",
+          "count": 0
+        },
+        {
+          "name": "createAgent",
+          "at": "2026-12-19T04:38:33.488Z"
+        },
+        {
+          "name": "fundAgent",
+          "at": "2026-12-19T04:38:33.683Z",
+          "credits": 5,
+          "seqNo": 36658
+        },
+        {
+          "name": "listContracts",
+          "at": "2026-12-19T04:38:33.963Z",
+          "scenario": "allowed: placeholder invoice"
+        },
+        {
+          "name": "listContracts",
+          "at": "2026-12-19T04:38:34.699Z",
+          "scenario": "denied: raw PII leak"
+        },
+        {
+          "name": "listContracts",
+          "at": "2026-12-19T04:38:34.894Z",
+          "scenario": "denied: out-of-scope function"
+        },
+        {
+          "name": "getBalance",
+          "at": "2026-12-19T04:38:35.596Z"
+        },
+        {
+          "name": "getUsage",
+          "at": "2026-12-19T04:38:36.527Z"
+        }
+      ],
+      "policyChecks": [
+        {
+          "label": "allowed: placeholder invoice",
+          "allowed": true,
+          "reasons": [],
+          "auditHash": "e63d5af0b2630a976d7cdb8c95ac511f3bd0d0838a5366bb338725ccd27b8bdd",
+          "contractsDiscovered": 7
+        },
+        {
+          "label": "denied: raw PII leak",
+          "allowed": false,
+          "reasons": [
+            "raw PII in payload: email — use {{profile.*}} placeholders"
+          ],
+          "auditHash": "89d3a267542f06648119cb4aa7ed463f2b429a11d0c88d59d95ad28bd8e3de92",
+          "contractsDiscovered": 7
+        },
+        {
+          "label": "denied: out-of-scope function",
+          "allowed": false,
+          "reasons": [
+            "function wire-transfer not in grant scope"
+          ],
+          "auditHash": "c7f107c2d39681bba0904fee7872be505a2db21aee91d74ed5eca385fea23e5c",
+          "contractsDiscovered": 7
+        }
+      ],
+      "tenantDid": "did:t3n:58f0eda3e06f055a144aca5b52b64f93d5901fbc",
+      "balanceBefore": {
+        "availableBaseUnits": 20000000000,
+        "availableCredits": "20000"
+      },
+      "orgDid": "did:t3n:8142e695b48face10f39657e4b4b9f6ba18a73bc",
+      "agentDid": "did:t3n:d99080c136e2558bc71b4452a419f4a1bfed1403",
+      "agentFundedCreditsTotal": 5,
+      "auditChainValid": true,
+      "auditHead": "c7f107c2d39681bba0904fee7872be505a2db21aee91d74ed5eca385fea23e5c",
+      "balanceAfter": {
+        "availableBaseUnits": 19844870250,
+        "availableCredits": "19844.87025"
+      },
+      "creditsConsumedThisRunBaseUnits": 155129750,
+      "usageEntries": [],
+      "finishedAt": "2026-12-19T04:38:36.527Z",
+      "uniqueDids": [
+        "did:t3n:58f0eda3e06f055a144aca5b52b64f93d5901fbc",
+        "did:t3n:8142e695b48face10f39657e4b4b9f6ba18a73bc",
+        "did:t3n:d99080c136e2558bc71b4452a419f4a1bfed1403"
+      ]
+    }
+  ]
+}
