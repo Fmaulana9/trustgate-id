@@ -1,0 +1,26 @@
+name: T3N traction
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  traction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Run traction
+        env:
+          T3N_API_KEY: ${{ secrets.T3N_API_KEY }}
+          T3N_AGENT_KEY_FILE: /tmp/.trustgate-agent-key
+        run: node scripts/traction.mjs
+      - name: Commit proof
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add proof/
+          git diff --cached --quiet || git commit -m "T3N traction proof"
+          git push
